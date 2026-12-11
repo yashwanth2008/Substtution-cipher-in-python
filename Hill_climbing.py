@@ -4,8 +4,8 @@ from collections import Counter
 from pathlib import Path
 
 # Load the reference text (Charles Dickens' Great Expectations) to train our n-gram model
-file_path = Path(__file__).parent / "greatecpectations.txt"  # Fixed typo: "greatecpectations.txt" -> "greatexpectations.txt"
-with open(file_path, "r", encoding="utf-8") as file:         # Fixed typo: "uft-8" -> "utf-8"
+file_path = Path(__file__).parent / "greatecpectations.txt"
+with open(file_path, "r", encoding="utf-8") as file:       
     sample_text = file.read()
 
 def clean(s):
@@ -18,14 +18,14 @@ sample_text = clean(sample_text)
 alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 def split_by_ngrams(text, n):
-    ngram_list = []       # an empty n gram list
+    ngram_list = []
     for i in range(len(text) - n + 1):       # to iterate the rest of the file
         current_ngram = text[i:i+n]
-        ngram_list.append(current_ngram)  # for an hello example we only need hell and hello like i dont need low and o (of course it make no sence)
+        ngram_list.append(current_ngram)
     return ngram_list
 
 def count_ngrams(text, n): 
-    return Counter(split_by_ngrams(text, n)) # gives the dictionary of ngram and frequency
+    return Counter(split_by_ngrams(text, n))
 
 def calculate_logs(text, n):
     counts_dict = count_ngrams(text, n)
